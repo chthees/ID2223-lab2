@@ -80,7 +80,7 @@ In the following you can see the example responses of the base model vs. the fin
 
 ### Base Model
 
-[Huggingface space with base model]()
+[Huggingface space with base model](https://huggingface.co/spaces/simonper/plain_untuned)
 
 *User*: Explain to me how to bake a cake
 
