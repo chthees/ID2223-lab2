@@ -24,7 +24,7 @@ The primary driver for this choice was inference efficiency on limited hardware.
 
 ### Training Pipeline
 
-We utilized the Unsloth library for efficient fine-tuning. Key modifications to the standard workflow included:
+We utilized the Unsloth library for efficient fine-tuning. Key modifications to the provided notebook included:
 
 - Infrastructure: We used Modal to provision the necessary GPU resources for the training phase, allowing us to offload
   the heavy lifting from our local machines.
@@ -37,7 +37,8 @@ We utilized the Unsloth library for efficient fine-tuning. Key modifications to 
 - Method: LoRA (Low-Rank Adaptation)
 - Duration: 3 Full Epochs
 - Dataset Size: 100,000 samples
-- Outcome: Following the training, the adapters were merged, and the full model was exported to Hugging Face for
+- Outcome: Following the training, the adapters were merged, and the full model and tokenizer were exported to Hugging
+  Face for
   deployment.
 
 ## Deployment & Usage
@@ -45,9 +46,9 @@ We utilized the Unsloth library for efficient fine-tuning. Key modifications to 
 We have deployed the model to a Hugging Face Space to demonstrate its inference capabilities.
 
 - **Interface**: The chatbot is built using Gradio.
-- **Features**: While the interface is kept simple to maintain focus on the model's fundamental improvements, it
-  includes a
-  feature to switch between different answer styles. Users can select from:
+- **Features**: While the chat-bot remains minimalist to focus on fundamental performance improvements, it leverages in-context
+  learning to demonstrate the model's steerability. Users can dynamically prompt the model to adopt different
+  personas, switching between:
     - Funny/Ironic
     - Shakespearean
     - Professional
@@ -66,6 +67,8 @@ non-sensical or incoherent responses when prompted as a chatbot.
 Fine-Tuned Model Performance: The fine-tuned version shows a clear and significant improvement. It successfully adheres
 to a conversational format and provides coherent answers.
 
+Examples of the model's responses before and after fine-tuning are provided below for comparison.
+
 _Note: While the model is significantly better than the base version, it naturally does not match the reasoning
 capabilities of state-of-the-art high-end models (especially due to its 1B size). Especially the usage of different
 tones/styles when answering does not yet work properly. However, it definitely shows the performance improvements to the
@@ -76,6 +79,8 @@ base model when it comes to conversational AI._
 In the following you can see the example responses of the base model vs. the fine-tuned model.
 
 ### Base Model
+
+[Huggingface space with base model]()
 
 *User*: Explain to me how to bake a cake
 
@@ -95,6 +100,8 @@ won't talk about that anymore as most places would still carry the book. It does
 right now.
 
 ### FineTuned Model
+
+[Huggingface space with fine-tuned model](https://huggingface.co/spaces/chthees/llm_fine_tuned) 
 
 #### Style: Funny/Ironic
 
