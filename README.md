@@ -46,7 +46,8 @@ We utilized the Unsloth library for efficient fine-tuning. Key modifications to 
 We have deployed the model to a Hugging Face Space to demonstrate its inference capabilities.
 
 - **Interface**: The chatbot is built using Gradio.
-- **Features**: While the chat-bot remains minimalist to focus on fundamental performance improvements, it leverages in-context
+- **Features**: While the chat-bot remains minimalist to focus on fundamental performance improvements, it leverages
+  in-context
   learning to demonstrate the model's steerability. Users can dynamically prompt the model to adopt different
   personas, switching between:
     - Funny/Ironic
@@ -58,6 +59,38 @@ We have deployed the model to a Hugging Face Space to demonstrate its inference 
     - Temperature: Adjusts the randomness of predictions (higher values make output more creative/random).
     - Top-p: Controls diversity via nucleus sampling.
     - Repetition Penalty: Discourages the model from repeating the same text.
+
+## Performance Improvements
+
+To further elevate the model's capabilities, we have identified several strategies categorized by Model-Centric and
+Data-Centric approaches.
+Some of these strategies were partially implemented during the project (see section **Results**), while others are
+earmarked for future exploration.
+
+### Model-Centric Approaches
+
+- **LoRA Rank (r) & Alpha**: We currently used a standard low rank. Increasing the rank (r) allows the adapter matrices
+  to capture more complex features, potentially improving reasoning, though at the cost of higher VRAM usage. Tuning the
+  Alpha scaling factor can also help stabilize learning.
+- **Learning Rate Schedulers**: Implementing a cosine annealing scheduler with warm-up steps could prevent the model
+  from getting stuck in local minima and improve convergence.
+- **Precision**: We trained on a 4-bit quantized base model. Fine-tuning a model with higher precision (e.g., 8-bit or
+  16-bit) would reduce quantization noise and likely result in more coherent outputs, provided sufficient GPU memory is
+  available.
+- **Base Model Scaling**: Scaling up to the Llama-3.2-3B model would instantly provide better reasoning capabilities and
+  knowledge retention while keeping the architecture modern.
+
+### Data-Centric Approaches
+
+- **Data Quality Filtering**: Instead of using a random subset of 100,000 samples, we could employ a quality-filtering
+  pipeline (e.g., using a larger model to score complexity and correctness) to ensure the model only learns from the
+  highest quality examples ("Less is more").
+- **New Data Sources**: To fix the issue where the model struggles with specific tones (e.g., Shakespearean or Ironic),
+  we could incorporate style-specific datasets such as subsets of Project Gutenberg (for literary style) or curated
+  irony/sarcasm datasets.
+- **Synthetic Data Generation**: Using a teacher model (e.g., GPT-4 or Llama-3.1-70B) to generate synthetic
+  conversations specifically tailored to the personas we want to support (Professional vs. Funny). This allows for
+  perfect control over the distribution of training data.
 
 ## Results
 
@@ -101,7 +134,7 @@ right now.
 
 ### FineTuned Model
 
-[Huggingface space with fine-tuned model](https://huggingface.co/spaces/chthees/llm_fine_tuned) 
+[Huggingface space with fine-tuned model](https://huggingface.co/spaces/chthees/llm_fine_tuned)
 
 #### Style: Funny/Ironic
 
